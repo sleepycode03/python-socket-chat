@@ -21,6 +21,46 @@ class MainKakao(QMainWindow):
         self.statusBar().showMessage('준비 완료')
         self.setMaximumSize(self.WINDOW_WIDTH, self.WINDOW_HEIGHT)
         self.setMinimumSize(self.WINDOW_WIDTH, self.WINDOW_HEIGHT)
+        self.setStyleSheet("""
+            QMainWindow {
+                background-color: #f8fafc;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QLabel {
+                color: #1e293b;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QListWidget {
+                background-color: #eef4fa;
+                color: #0f172a;
+                border-top: 1px solid #cbd5e1;
+                border-bottom: 1px solid #cbd5e1;
+                border-left: none;
+                border-right: none;
+                padding: 6px;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QListWidget::item {
+                padding: 4px 8px;
+            }
+            QTextEdit {
+                background-color: #ffffff;
+                color: #0f172a;
+                border: none;
+                padding: 8px;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QPushButton {
+                background-color: #ffffff;
+                color: #334155;
+                border: 1px solid #cbd5e1;
+                border-radius: 5px;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QPushButton:hover {
+                background-color: #f1f5f9;
+            }
+        """)
 
 #---------------------------------------------------------------------------------
         
@@ -51,10 +91,11 @@ class MainKakao(QMainWindow):
         self.BackImage.setPixmap(QPixmap('images/BackGround.jpg'))
         self.BackImage.hide()
 
-        self.ChooseBtn = QPushButton('서버 연결', self)
-        self.ChooseBtn.move(80, 400)
-        self.ChooseBtn.resize(200, 50)
-        self.ChooseBtn.setFont(QFont('', 15))
+        self.ChooseBtn = QPushButton('서버 대기', self)
+        self.ChooseBtn.move(80, 405)
+        self.ChooseBtn.resize(200, 48)
+        self.ChooseBtn.setFont(QFont('Malgun Gothic', 13, QFont.Bold))
+        self.ChooseBtn.setStyleSheet("background-color: rgba(255, 255, 255, 238); border: 1.5px solid #93c5fd; border-radius: 10px; color: #1e293b;")
         self.ChooseBtn.clicked.connect(self.ServerClicked)
         self.ChooseBtn.hide()
 
@@ -65,63 +106,67 @@ class MainKakao(QMainWindow):
         self.MainImage.hide()
 
         self.getText = QTextEdit(self)
-        self.getText.resize(300, 100)
+        self.getText.resize(296, 100)
         self.getText.move(0, 510)
-        self.getText.setFont(QFont('', 13))
+        self.getText.setFont(QFont('Malgun Gothic', 10))
         self.getText.hide()
 
         self.TalkList = QListWidget(self)
         self.TalkList.resize(360, 425)
         self.TalkList.move(0, 85)
-        self.TalkList.setFont(QFont('', 13))
+        self.TalkList.setFont(QFont('Malgun Gothic', 10))
         self.TalkList.itemClicked.connect(self.ItemClicked)
         self.TalkList.hide()
 
         self.sendMessage = QPushButton(self)
-        self.sendMessage.resize(60, 40)
-        self.sendMessage.move(300, 510)
+        self.sendMessage.resize(56, 36)
+        self.sendMessage.move(300, 514)
         self.sendMessage.setIcon(QIcon(QPixmap('images/send.png')))
-        self.sendMessage.setIconSize(QSize(60, 40))
-        self.sendMessage.setFont(QFont('', 12))
+        self.sendMessage.setIconSize(QSize(48, 32))
+        self.sendMessage.setStyleSheet("background-color: #fef08a; border: 1px solid #eab308; border-radius: 5px;")
         self.sendMessage.clicked.connect(self.sendClicked)
         self.sendMessage.hide()
 
         self.DeleteBtn = QPushButton('delete', self)
-        self.DeleteBtn.resize(60, 30)
-        self.DeleteBtn.move(300, 550)
+        self.DeleteBtn.resize(56, 24)
+        self.DeleteBtn.move(300, 554)
+        self.DeleteBtn.setFont(QFont('Malgun Gothic', 8))
         self.DeleteBtn.clicked.connect(self.DeleteMessageBtn)
         self.DeleteBtn.hide()
 
         self.DeleteAll = QPushButton('del All', self)
-        self.DeleteAll.resize(60, 30)
-        self.DeleteAll.move(300, 580)
+        self.DeleteAll.resize(56, 24)
+        self.DeleteAll.move(300, 581)
+        self.DeleteAll.setFont(QFont('Malgun Gothic', 8))
         self.DeleteAll.clicked.connect(self.DeleteAllClicked)
         self.DeleteAll.hide()
 
         self.UserLabel = QLabel(self)
         self.UserLabel.resize(55, 55)
-        self.UserLabel.move(25, 15)
+        self.UserLabel.move(16, 15)
         self.UserLabel.setPixmap(QPixmap('images/UserImage.png'))
         self.UserLabel.hide()
 
         self.UserName = QLabel('배고픈 코더', self)
-        self.UserName.resize(200, 14)
-        self.UserName.move(85, 25)
-        self.UserName.setFont(QFont('', 13))
+        self.UserName.resize(200, 22)
+        self.UserName.move(82, 20)
+        self.UserName.setFont(QFont('Malgun Gothic', 11, QFont.Bold))
         self.UserName.hide()
 
         self.HelpBtn = QPushButton(self)
-        self.HelpBtn.move(320 ,45)
-        self.HelpBtn.resize(40, 40)
+        self.HelpBtn.move(314, 25)
+        self.HelpBtn.resize(34, 34)
         self.HelpBtn.setIcon(QIcon(QPixmap('images/help.png')))
-        self.HelpBtn.setIconSize(QSize(40, 40))
+        self.HelpBtn.setIconSize(QSize(26, 26))
+        self.HelpBtn.setStyleSheet("background-color: transparent; border: none;")
         self.HelpBtn.clicked.connect(self.Help)
         self.HelpBtn.hide()
 
         self.UserInfo = QLabel(self)
-        self.UserInfo.resize(200, 14)
-        self.UserInfo.move(85, 50)
-        self.UserInfo.setFont(QFont('', 13))
+        self.UserInfo.resize(210, 20)
+        self.UserInfo.move(82, 46)
+        self.UserInfo.setFont(QFont('Malgun Gothic', 9))
+        self.UserInfo.setStyleSheet("color: #64748b;")
         self.UserInfo.hide()
 
 
