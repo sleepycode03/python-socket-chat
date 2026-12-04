@@ -13,6 +13,14 @@
 
 ---
 
+## 📸 실행 화면
+
+| 초기 대기 화면 | 서버 · 클라이언트 1:1 채팅 화면 |
+| :---: | :---: |
+| ![초기 대기 화면](screenshots/lobby.png) | ![서버 · 클라이언트 1:1 채팅 화면](screenshots/chat.png) |
+
+---
+
 ## 📌 프로젝트 소개
 
 Python 표준 `socket` · `threading` 모듈과 `PyQt4` GUI를 결합해 서버와 클라이언트가 실시간으로 메시지를 주고받도록 구현한 **데스크톱 TCP 소켓 채팅 프로그램**입니다.
@@ -33,7 +41,8 @@ Python 표준 `socket` · `threading` 모듈과 `PyQt4` GUI를 결합해 서버�
 ```text
 ├── chat_server.py     # TCP 서버 GUI (포트 10000 대기 및 양방향 메시지 송수신)
 ├── chat_client.py     # TCP 클라이언트 GUI (127.0.0.1:10000 접속 및 송수신)
-└── images/            # 배경, 아이콘, 말풍선 등 GUI 이미지 리소스
+├── images/            # 배경, 아이콘, 말풍선 등 GUI 이미지 리소스
+└── screenshots/       # 초기 대기 화면 · 1:1 채팅 실행 화면 캡처
 ```
 
 ---
