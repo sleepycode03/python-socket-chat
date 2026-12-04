@@ -91,7 +91,7 @@ class MainKakao(QMainWindow):
         self.BackImage.hide()
 
         self.ChooseBtn = QPushButton('서버 대기', self)
-        self.ChooseBtn.move(64, 412)
+        self.ChooseBtn.move(64, 396)
         self.ChooseBtn.resize(232, 48)
         self.ChooseBtn.setFont(QFont('Malgun Gothic', 12, QFont.Bold))
         self.ChooseBtn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 10px;")
@@ -99,18 +99,20 @@ class MainKakao(QMainWindow):
         self.ChooseBtn.hide()
 
         self.MainImage = QLabel(self)
-        self.MainImage.resize(256, 210)
-        self.MainImage.move(52, 128)
+        self.MainImage.resize(160, 160)
+        self.MainImage.move(100, 114)
         self.MainImage.setAlignment(Qt.AlignCenter)
-        self.MainImage.setStyleSheet("background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;")
-        self.MainImage.setText(
-            "<div style='text-align:center;'>"
-            "<p style='margin:0 0 8px 0; font-size:11px; font-weight:bold; color:#2563eb;'>TCP SOCKET SERVER · PORT 10000</p>"
-            "<h2 style='margin:0 0 8px 0; font-size:24px; color:#0f172a;'>MiniTalk</h2>"
-            "<p style='margin:0; font-size:12px; color:#64748b;'>클라이언트 접속을 대기하고<br/>1:1 실시간 메시지를 주고받습니다</p>"
-            "</div>"
-        )
+        self.MainImage.setStyleSheet("background-color: transparent; border: none;")
+        self.MainImage.setPixmap(QPixmap('images/chat_icon.png').scaled(144, 144, Qt.KeepAspectRatio, Qt.SmoothTransformation))
         self.MainImage.hide()
+
+        self.LobbyTitle = QLabel('MiniTalk', self)
+        self.LobbyTitle.resize(240, 40)
+        self.LobbyTitle.move(60, 294)
+        self.LobbyTitle.setAlignment(Qt.AlignCenter)
+        self.LobbyTitle.setFont(QFont('Malgun Gothic', 20, QFont.Bold))
+        self.LobbyTitle.setStyleSheet("color: #0f172a; background-color: transparent;")
+        self.LobbyTitle.hide()
 
         self.getText = QTextEdit(self)
         self.getText.resize(292, 92)
@@ -188,10 +190,12 @@ class MainKakao(QMainWindow):
         self.BackImage.show()
         self.ChooseBtn.show()
         self.MainImage.show()
+        self.LobbyTitle.show()
 
     def ServerClicked(self):
         self.BackImage.hide()
         self.MainImage.hide()
+        self.LobbyTitle.hide()
         self.ChooseBtn.hide()
 
         self.getText.show()
